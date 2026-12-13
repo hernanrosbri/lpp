@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T07:48:50.171384Z",
+  "_captured_run_id": "r_162389b1016c41898f00d01edd2e8d12",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set LIBRARY.ICT_HEAD_TEACHER has 12 observations and 126 variables.",
+    "NOTE: Format COUNTRYID has been output.",
+    "NOTE: Format TSC_1120F has been output.",
+    "NOTE: MODIFY was successful for LIBRARY.ICT_HEAD_TEACHER.DATA."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

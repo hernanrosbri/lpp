@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ict_head_teacher_formats",
+  "source_file": "ICT_Head_Teacher.sas",
+  "source_blob_sha": "b20fe534159b9e78fa78260e50f638841992ae67",
+  "source_commit": "bd0268e93a00cf16bfdd5125769d20f8a84d0682",
+  "notes": "PROC FORMAT library + PROC DATASETS MODIFY applying 126 formats; only the libname path was changed (to '.'); autoexec builds a 12-row sample of ICT_Head_Teacher.csv for the formatted variables."
+}

@@ -1,0 +1,907 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample of ICT_Head_Teacher.csv: the 126 variables the script formats, 12 survey rows */
+5          libname library '.';
+NOTE: Library LIBRARY assigned path=..
+6
+7          data library.ict_head_teacher;
+8             infile datalines dsd truncover;
+9             input COUNTRYID CNT EU LEVEL1 LEVEL2 LEVEL3A LEVEL3B WAVE SC06Q01 SC12Q011 SC12Q012 SC12Q013 SC12Q014 SC12Q015 SC12Q016 SC12Q017 SC11Q01 SC08Q01 SC13Q01 SC13Q02 SC13Q03 SC13Q04 SC14Q01 SC14Q02 SC14Q03 SC14Q15 SC14Q06 SC14Q13 SC14Q04 SC14Q05 SC14Q12 SC14Q14 SC14Q07 SC14Q08 SC14Q09 SC15Q01 SC15Q02 SC15Q03 SC15Q04 SC15Q05 SC15Q06 SC15Q07 SC15Q08 SC15Q09 SC16Q01 SC16Q02 SC16Q03 SC16Q04 SC18Q01 SC18Q02 SC18Q09 SC18Q10 SC18Q04 SC18Q05 SC18Q06 SC18Q07 SC18Q08 SC18Q12 SC18Q13 SC19Q01 SC19Q02 SC19Q03 SC19Q07 SC19Q04 SC19Q05 SC19Q06 SC20Q01 SC20Q02 SC20Q04 SC20Q03 SC29Q01 SC29Q02 SC29Q03 SC30Q01 SC30Q02 SC30Q03 SC31Q01 SC31Q02 SC32Q01 SC32Q02 SC21Q01 SC21Q02 SC21Q03 SC21Q04 SC21Q11 SC21Q05 SC21Q06 SC21Q07 SC21Q08 SC21Q09 SC22Q01 SC22Q02 SC22Q03 SC22Q04 SC22Q05 SC22Q06 SC23Q01A SC23Q01B SC23Q01C SC23Q01D SC23Q01E SC23Q02A SC23Q02B SC23Q02C SC23Q02D SC23Q02E SC23Q03A SC23Q03B SC23Q03C SC23Q03D SC23Q03E SC23Q04A SC23Q04B SC23Q04C SC23Q04D SC23Q04E SC23Q05A SC23Q05B SC23Q05C SC23Q05D SC23Q05E TSC_4595 TSC_5305 dig_support TSC_1010 TSC_1120;
+10         datalines;
+23         ;
+24         run;
+
+NOTE: The data set LIBRARY.ICT_HEAD_TEACHER has 12 observations and 126 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26
+27
+28         libname library '.' ;
+NOTE: Library LIBRARY assigned path=..
+29
+30         proc format library = library ;
+31            value COUNTRYID
+32               1 = 'Austria'
+33               2 = 'Belgium'
+34               3 = 'Bulgaria'
+35               4 = 'Croatia'
+36               5 = 'Cyprus'
+37               6 = 'Czech Republic'
+38               7 = 'Denmark'
+39               8 = 'Estonia'
+40               9 = 'Finland'
+41               10 = 'France'
+42               11 = 'Germany'
+43               12 = 'Greece'
+44               13 = 'Hungary'
+45               14 = 'Iceland'
+46               15 = 'Ireland'
+47               16 = 'Italy'
+48               17 = 'Latvia'
+49               18 = 'Lithuania'
+50               19 = 'Luxembourg'
+51               20 = 'Malta'
+52               21 = 'Netherlands'
+53               22 = 'Norway'
+54               23 = 'Poland'
+55               24 = 'Portugal'
+56               25 = 'Romania'
+57               26 = 'Slovakia'
+58               27 = 'Slovenia'
+59               28 = 'Spain'
+60               29 = 'Sweden'
+61               30 = 'Turkey'
+62               31 = 'UK' ;
+63            value CNT
+64               1 = 'Bulgarian'
+65               2 = 'Croatian'
+66               3 = 'Czech'
+67               4 = 'Danish'
+68               5 = 'Dutch'
+69               6 = 'English'
+70               7 = 'English - Ireland'
+71               8 = 'Estonian'
+72               9 = 'Finnish'
+73               10 = 'French'
+74               11 = 'French - Luxembourg'
+75               12 = 'German'
+76               13 = 'German - Luxembourg'
+77               14 = 'Greek'
+78               15 = 'Hungarian'
+79               16 = 'Iceland'
+80               17 = 'Italian'
+81               18 = 'Latvian'
+82               19 = 'Lithuanian'
+83               20 = 'Maltese'
+84               21 = 'Norwegian'
+85               22 = 'Polish'
+86               23 = 'Portuguese'
+87               24 = 'Romanian'
+88               25 = 'Slovakian'
+89               26 = 'Slovenian'
+90               27 = 'Spanish'
+91               28 = 'Swedish'
+92               29 = 'Swedish (Finland)'
+93               30 = 'Turkish' ;
+94            value EU
+95               0 = 'Not in EU'
+96               1 = 'Member State of EU' ;
+97            value LEVEL1F
+98               0 = 'No'
+99               1 = 'Yes' ;
+100           value LEVEL2F
+101              0 = 'No'
+102              1 = 'Yes' ;
+103           value LEVEL3A
+104              0 = 'No'
+105              1 = 'Yes' ;
+106           value LEVEL3B
+107              0 = 'No'
+108              1 = 'Yes' ;
+109           value WAVE
+110              2013 = '2013'
+111              2017 = '2017' ;
+112           value SC06Q01F
+113              1 = 'A village, hamlet or rural area ( less than 3 000 people)'
+114              2 = 'A small town (3 000 to  less than 15 000 people)'
+115              3 = 'A town (15 000 to  less than 100.000 people)'
+116              4 = 'A city (100 000 to  less than 1 000 000 people)'
+117              5 = 'A large city (over 1 000 000 people)'
+118              999 = 'Don’t know/Prefer not to say' ;
+119           value SC12Q011F
+120              0 = 'No'
+121              1 = 'Yes' ;
+122           value SC12Q012F
+123              0 = 'No'
+124              1 = 'Yes' ;
+125           value SC12Q013F
+126              0 = 'No'
+127              1 = 'Yes' ;
+128           value SC12Q014F
+129              0 = 'No'
+130              1 = 'Yes' ;
+131           value SC12Q015F
+132              0 = 'No'
+133              1 = 'Yes' ;
+134           value SC12Q016F
+135              0 = 'No'
+136              1 = 'Yes' ;
+137           value SC12Q017F
+138              0 = 'No'
+139              1 = 'Yes' ;
+140           value SC11Q01F
+141              1 = '144kbps to less than 2mbps'
+142              2 = '2mbps to less than 5mbps'
+143              3 = '5mbps to less than 10mbps'
+144              4 = '10mbps to less 30mbps'
+145              5 = '30mbps to less 100mbps'
+146              6 = 'More than 100mbps'
+147              999 = 'Don’t know/Prefer not to say' ;
+148           value SC08Q01F
+149              1 = 'Less than 50%'
+150              2 = '50 to 75%'
+151              3 = '76 to 90%'
+152              4 = 'More than 90%'
+153              999 = 'Don’t know/Prefer not to say' ;
+154           value SC13Q01F
+155              1 = 'Yes'
+156              2 = 'No'
+157              999 = 'Don''t know/ Prefer not to say' ;
+158           value SC13Q02F
+159              1 = 'Yes'
+160              2 = 'No'
+161              999 = 'Don''t know/ Prefer not to say' ;
+162           value SC13Q03F
+163              1 = 'Yes'
+164              2 = 'No'
+165              999 = 'Don''t know/ Prefer not to say' ;
+166           value SC13Q04F
+167              1 = 'Yes'
+168              2 = 'No'
+169              999 = 'Don''t know/ Prefer not to say' ;
+170           value SC14Q01F
+171              1 = 'Yes'
+172              2 = 'No'
+173              999 = 'Don''t know/ Prefer not to say' ;
+174           value SC14Q02F
+175              1 = 'Yes'
+176              2 = 'No'
+177              999 = 'Don''t know/ Prefer not to say' ;
+178           value SC14Q03F
+179              1 = 'Yes'
+180              2 = 'No'
+181              999 = 'Don''t know/ Prefer not to say' ;
+182           value SC14Q15F
+183              1 = 'Yes'
+184              2 = 'No'
+185              999 = 'Don''t know/ Prefer not to say' ;
+186           value SC14Q06F
+187              1 = 'Yes'
+188              2 = 'No'
+189              999 = 'Don''t know/ Prefer not to say' ;
+190           value SC14Q13F
+191              1 = 'Yes'
+192              2 = 'No'
+193              999 = 'Don''t know/ Prefer not to say' ;
+194           value SC14Q04F
+195              1 = 'Yes'
+196              2 = 'No'
+197              999 = 'Don''t know/ Prefer not to say' ;
+198           value SC14Q05F
+199              1 = 'Yes'
+200              2 = 'No'
+201              999 = 'Don''t know/ Prefer not to say' ;
+202           value SC14Q12F
+203              1 = 'Yes'
+204              2 = 'No'
+205              999 = 'Don''t know/ Prefer not to say' ;
+206           value SC14Q14F
+207              1 = 'Yes'
+208              2 = 'No'
+209              999 = 'Don''t know/ Prefer not to say' ;
+210           value SC14Q07F
+211              1 = 'Yes'
+212              2 = 'No'
+213              999 = 'Don''t know/ Prefer not to say' ;
+214           value SC14Q08F
+215              1 = 'Yes'
+216              2 = 'No'
+217              999 = 'Don''t know/ Prefer not to say' ;
+218           value SC14Q09F
+219              1 = 'Yes'
+220              2 = 'No'
+221              999 = 'Don''t know/ Prefer not to say' ;
+222           value SC15Q01F
+223              1 = 'None'
+224              2 = '25% of fewer'
+225              3 = '26-50%'
+226              4 = 'More than 50%'
+227              999 = 'Don''t know/ Prefer not to say' ;
+228           value SC15Q02F
+229              1 = 'None'
+230              2 = '25% of fewer'
+231              3 = '26-50%'
+232              4 = 'More than 50%'
+233              999 = 'Don''t know/ Prefer not to say' ;
+234           value SC15Q03F
+235              1 = 'None'
+236              2 = '25% of fewer'
+237              3 = '26-50%'
+238              4 = 'More than 50%'
+239              999 = 'Don''t know/ Prefer not to say' ;
+240           value SC15Q04F
+241              1 = 'None'
+242              2 = '25% of fewer'
+243              3 = '26-50%'
+244              4 = 'More than 50%'
+245              999 = 'Don''t know/ Prefer not to say' ;
+246           value SC15Q05F
+247              1 = 'None'
+248              2 = '25% of fewer'
+249              3 = '26-50%'
+250              4 = 'More than 50%'
+251              999 = 'Don''t know/ Prefer not to say' ;
+252           value SC15Q06F
+253              1 = 'None'
+254              2 = '25% of fewer'
+255              3 = '26-50%'
+256              4 = 'More than 50%'
+257              999 = 'Don''t know/ Prefer not to say' ;
+258           value SC15Q07F
+259              1 = 'None'
+260              2 = '25% of fewer'
+261              3 = '26-50%'
+262              4 = 'More than 50%'
+263              999 = 'Don''t know/ Prefer not to say' ;
+264           value SC15Q08F
+265              1 = 'None'
+266              2 = '25% of fewer'
+267              3 = '26-50%'
+268              4 = 'More than 50%'
+269              999 = 'Don''t know/ Prefer not to say' ;
+270           value SC15Q09F
+271              1 = 'None'
+272              2 = '25% of fewer'
+273              3 = '26-50%'
+274              4 = 'More than 50%'
+275              999 = 'Don''t know/ Prefer not to say' ;
+276           value SC16Q01F
+277              1 = 'Yes'
+278              2 = 'No'
+279              999 = 'Don''t know/ Prefer not to say' ;
+280           value SC16Q02F
+281              1 = 'Yes'
+282              2 = 'No'
+283              999 = 'Don''t know/ Prefer not to say' ;
+284           value SC16Q03F
+285              1 = 'Yes'
+286              2 = 'No'
+287              999 = 'Don''t know/ Prefer not to say' ;
+288           value SC16Q04F
+289              1 = 'Yes'
+290              2 = 'No'
+291              999 = 'Don''t know/ Prefer not to say' ;
+292           value SC18Q01F
+293              1 = 'Yes'
+294              2 = 'No'
+295              999 = 'Don''t know/ Prefer not to say' ;
+296           value SC18Q02F
+297              1 = 'Yes'
+298              2 = 'No'
+299              999 = 'Don''t know/ Prefer not to say' ;
+300           value SC18Q09F
+301              1 = 'Yes'
+302              2 = 'No'
+303              999 = 'Don''t know/ Prefer not to say' ;
+304           value SC18Q10F
+305              1 = 'Yes'
+306              2 = 'No'
+307              999 = 'Don''t know/ Prefer not to say' ;
+308           value SC18Q04F
+309              1 = 'Yes'
+310              2 = 'No'
+311              999 = 'Don''t know/ Prefer not to say' ;
+312           value SC18Q05F
+313              1 = 'Yes'
+314              2 = 'No'
+315              999 = 'Don''t know/ Prefer not to say' ;
+316           value SC18Q06F
+317              1 = 'Yes'
+318              2 = 'No'
+319              999 = 'Don''t know/ Prefer not to say' ;
+320           value SC18Q07F
+321              1 = 'Yes'
+322              2 = 'No'
+323              999 = 'Don''t know/ Prefer not to say' ;
+324           value SC18Q08F
+325              1 = 'Yes'
+326              2 = 'No'
+327              999 = 'Don''t know/ Prefer not to say' ;
+328           value SC18Q12F
+329              1 = 'Yes'
+330              2 = 'No'
+331              999 = 'Don''t know/ Prefer not to say' ;
+332           value SC18Q13F
+333              1 = 'Yes'
+334              2 = 'No'
+335              999 = 'Don''t know/ Prefer not to say' ;
+336           value SC19Q01F
+337              1 = 'Yes'
+338              2 = 'No'
+339              999 = 'Don''t know/ Prefer not to say' ;
+340           value SC19Q02F
+341              1 = 'Yes'
+342              2 = 'No'
+343              999 = 'Don''t know/ Prefer not to say' ;
+344           value SC19Q03F
+345              1 = 'Yes'
+346              2 = 'No'
+347              999 = 'Don''t know/ Prefer not to say' ;
+348           value SC19Q07F
+349              1 = 'Yes'
+350              2 = 'No'
+351              999 = 'Don''t know/ Prefer not to say' ;
+352           value SC19Q04F
+353              1 = 'Yes'
+354              2 = 'No'
+355              999 = 'Don''t know/ Prefer not to say' ;
+356           value SC19Q05F
+357              1 = 'Yes'
+358              2 = 'No'
+359              999 = 'Don''t know/ Prefer not to say' ;
+360           value SC19Q06F
+361              1 = 'Yes'
+362              2 = 'No'
+363              999 = 'Don''t know/ Prefer not to say' ;
+364           value SC20Q01F
+365              1 = 'Yes'
+366              2 = 'No'
+367              999 = 'Don''t know/ Prefer not to say' ;
+368           value SC20Q02F
+369              1 = 'Yes'
+370              2 = 'No'
+371              999 = 'Don''t know/ Prefer not to say' ;
+372           value SC20Q04F
+373              1 = 'Yes'
+374              2 = 'No'
+375              999 = 'Don''t know/ Prefer not to say' ;
+376           value SC20Q03F
+377              1 = 'Yes'
+378              2 = 'No'
+379              999 = 'Don''t know/ Prefer not to say' ;
+380           value SC29Q01F
+381              1 = 'Yes'
+382              2 = 'No'
+383              999 = 'Don''t know/ Prefer not to say' ;
+384           value SC29Q02F
+385              1 = 'Yes'
+386              2 = 'No'
+387              999 = 'Don''t know/ Prefer not to say' ;
+388           value SC29Q03F
+389              1 = 'Yes'
+390              2 = 'No'
+391              999 = 'Don''t know/ Prefer not to say' ;
+392           value SC30Q01F
+393              1 = 'Required for all lessons'
+394              2 = 'Required punctually according to the needs of the lessons'
+395              3 = 'Always allowed during lessons'
+396              4 = 'Allowed punctually according to the needs of the lessons'
+397              5 = 'Banned from lessons'
+398              999 = 'Don''t know/ Prefer not to say' ;
+399           value SC30Q02F
+400              1 = 'Required for all lessons'
+401              2 = 'Required punctually according to the needs of the lessons'
+402              3 = 'Always allowed during lessons'
+403              4 = 'Allowed punctually according to the needs of the lessons'
+404              5 = 'Banned from lessons'
+405              999 = 'Don''t know/ Prefer not to say' ;
+406           value SC30Q03F
+407              1 = 'Required for all lessons'
+408              2 = 'Required punctually according to the needs of the lessons'
+409              3 = 'Always allowed during lessons'
+410              4 = 'Allowed punctually according to the needs of the lessons'
+411              5 = 'Banned from lessons'
+412              999 = 'Don''t know/ Prefer not to say' ;
+413           value SC31Q01F
+414              1 = 'Yes'
+415              2 = 'No'
+416              999 = 'Don''t know/ Prefer not to say' ;
+417           value SC31Q02F
+418              1 = 'Yes'
+419              2 = 'No'
+420              999 = 'Don''t know/ Prefer not to say' ;
+421           value SC32Q01F
+422              1 = 'Yes'
+423              2 = 'No'
+424              999 = 'Don''t know/ Prefer not to say' ;
+425           value SC32Q02F
+426              1 = 'Yes'
+427              2 = 'No'
+428              999 = 'Don''t know/ Prefer not to say' ;
+429           value SC21Q01F
+430              1 = 'Strongly disagree'
+431              2 = 'Disagree'
+432              3 = 'Agree'
+433              4 = 'Strongly agree'
+434              999 = 'Don''t know/ Prefer not to say' ;
+435           value SC21Q02F
+436              1 = 'Strongly disagree'
+437              2 = 'Disagree'
+438              3 = 'Agree'
+439              4 = 'Strongly agree'
+440              999 = 'Don''t know/ Prefer not to say' ;
+441           value SC21Q03F
+442              1 = 'Strongly disagree'
+443              2 = 'Disagree'
+444              3 = 'Agree'
+445              4 = 'Strongly agree'
+446              999 = 'Don''t know/ Prefer not to say' ;
+447           value SC21Q04F
+448              1 = 'Strongly disagree'
+449              2 = 'Disagree'
+450              3 = 'Agree'
+451              4 = 'Strongly agree'
+452              999 = 'Don''t know/ Prefer not to say' ;
+453           value SC21Q11F
+454              1 = 'Strongly disagree'
+455              2 = 'Disagree'
+456              3 = 'Agree'
+457              4 = 'Strongly agree'
+458              999 = 'Don''t know/ Prefer not to say' ;
+459           value SC21Q05F
+460              1 = 'Strongly disagree'
+461              2 = 'Disagree'
+462              3 = 'Agree'
+463              4 = 'Strongly agree'
+464              999 = 'Don''t know/ Prefer not to say' ;
+465           value SC21Q06F
+466              1 = 'Strongly disagree'
+467              2 = 'Disagree'
+468              3 = 'Agree'
+469              4 = 'Strongly agree'
+470              999 = 'Don''t know/ Prefer not to say' ;
+471           value SC21Q07F
+472              1 = 'Strongly disagree'
+473              2 = 'Disagree'
+474              3 = 'Agree'
+475              4 = 'Strongly agree'
+476              999 = 'Don''t know/ Prefer not to say' ;
+477           value SC21Q08F
+478              1 = 'Strongly disagree'
+479              2 = 'Disagree'
+480              3 = 'Agree'
+481              4 = 'Strongly agree'
+482              999 = 'Don''t know/ Prefer not to say' ;
+483           value SC21Q09F
+484              1 = 'Strongly disagree'
+485              2 = 'Disagree'
+486              3 = 'Agree'
+487              4 = 'Strongly agree'
+488              999 = 'Don''t know/ Prefer not to say' ;
+489           value SC22Q01F
+490              1 = 'Yes'
+491              2 = 'No'
+492              999 = 'Don''t know/ Prefer not to say' ;
+493           value SC22Q02F
+494              1 = 'Yes'
+495              2 = 'No'
+496              999 = 'Don''t know/ Prefer not to say' ;
+497           value SC22Q03F
+498              1 = 'Yes'
+499              2 = 'No'
+500              999 = 'Don''t know/ Prefer not to say' ;
+501           value SC22Q04F
+502              1 = 'Yes'
+503              2 = 'No'
+504              999 = 'Don''t know/ Prefer not to say' ;
+505           value SC22Q05F
+506              1 = 'Yes'
+507              2 = 'No'
+508              999 = 'Don''t know/ Prefer not to say' ;
+509           value SC22Q06F
+510              1 = 'Yes'
+511              2 = 'No'
+512              999 = 'Don''t know/ Prefer not to say' ;
+513           value SC23Q01A
+514              1 = 'Yes'
+515              2 = 'No'
+516              999 = 'Don''t know/ Prefer not to say' ;
+517           value SC23Q01B
+518              1 = 'Yes'
+519              2 = 'No'
+520              999 = 'Don''t know/ Prefer not to say' ;
+521           value SC23Q01C
+522              1 = 'Yes'
+523              2 = 'No'
+524              999 = 'Don''t know/ Prefer not to say' ;
+525           value SC23Q01D
+526              1 = 'Yes'
+527              2 = 'No'
+528              999 = 'Don''t know/ Prefer not to say' ;
+529           value SC23Q01E
+530              1 = 'Yes'
+531              2 = 'No'
+532              999 = 'Don''t know/ Prefer not to say' ;
+533           value SC23Q02A
+534              1 = 'Yes'
+535              2 = 'No'
+536              999 = 'Don''t know/ Prefer not to say' ;
+537           value SC23Q02B
+538              1 = 'Yes'
+539              2 = 'No'
+540              999 = 'Don''t know/ Prefer not to say' ;
+541           value SC23Q02C
+542              1 = 'Yes'
+543              2 = 'No'
+544              999 = 'Don''t know/ Prefer not to say' ;
+545           value SC23Q02D
+546              1 = 'Yes'
+547              2 = 'No'
+548              999 = 'Don''t know/ Prefer not to say' ;
+549           value SC23Q02E
+550              1 = 'Yes'
+551              2 = 'No'
+552              999 = 'Don''t know/ Prefer not to say' ;
+553           value SC23Q03A
+554              1 = 'Yes'
+555              2 = 'No'
+556              999 = 'Don''t know/ Prefer not to say' ;
+557           value SC23Q03B
+558              1 = 'Yes'
+559              2 = 'No'
+560              999 = 'Don''t know/ Prefer not to say' ;
+561           value SC23Q03C
+562              1 = 'Yes'
+563              2 = 'No'
+564              999 = 'Don''t know/ Prefer not to say' ;
+565           value SC23Q03D
+566              1 = 'Yes'
+567              2 = 'No'
+568              999 = 'Don''t know/ Prefer not to say' ;
+569           value SC23Q03E
+570              1 = 'Yes'
+571              2 = 'No'
+572              999 = 'Don''t know/ Prefer not to say' ;
+573           value SC23Q04A
+574              1 = 'Yes'
+575              2 = 'No'
+576              999 = 'Don''t know/ Prefer not to say' ;
+577           value SC23Q04B
+578              1 = 'Yes'
+579              2 = 'No'
+580              999 = 'Don''t know/ Prefer not to say' ;
+581           value SC23Q04C
+582              1 = 'Yes'
+583              2 = 'No'
+584              999 = 'Don''t know/ Prefer not to say' ;
+585           value SC23Q04D
+586              1 = 'Yes'
+587              2 = 'No'
+588              999 = 'Don''t know/ Prefer not to say' ;
+589           value SC23Q04E
+590              1 = 'Yes'
+591              2 = 'No'
+592              999 = 'Don''t know/ Prefer not to say' ;
+593           value SC23Q05A
+594              1 = 'Yes'
+595              2 = 'No'
+596              999 = 'Don''t know/ Prefer not to say' ;
+597           value SC23Q05B
+598              1 = 'Yes'
+599              2 = 'No'
+600              999 = 'Don''t know/ Prefer not to say' ;
+601           value SC23Q05C
+602              1 = 'Yes'
+603              2 = 'No'
+604              999 = 'Don''t know/ Prefer not to say' ;
+605           value SC23Q05D
+606              1 = 'Yes'
+607              2 = 'No'
+608              999 = 'Don''t know/ Prefer not to say' ;
+609           value SC23Q05E
+610              1 = 'Yes'
+611              2 = 'No'
+612              999 = 'Don''t know/ Prefer not to say' ;
+613           value TSC_4595F
+614              1 = 'Strong policy'
+615              2 = 'Weak policy' ;
+616           value TSC_5305F
+617              1 = 'Strong support'
+618              2 = 'Weak support' ;
+619           value DIG_SUPPORT
+620              1 = 'Strong policy, strong support'
+621              2 = 'Weak policy, strong support'
+622              3 = 'Strong policy, weak support'
+623              4 = 'Weak policy, weak support' ;
+624           value TSC_1010F
+625              1 = 'Highly digitally equipped schools with high connectedness'
+626              2 = 'Partially digitally equipped schools with medium connectedness' ;
+627           value TSC_1120F
+628              1 = 'Highly digitally equipped schools with high connectedness'
+629              2 = 'Partially digitally equipped schools with medium connectedness' ;
+630
+631        proc datasets library = library ;
+NOTE: Format COUNTRYID has been output.
+NOTE: Format CNT has been output.
+NOTE: Format EU has been output.
+NOTE: Format LEVEL1F has been output.
+NOTE: Format LEVEL2F has been output.
+NOTE: Format LEVEL3A has been output.
+NOTE: Format LEVEL3B has been output.
+NOTE: Format WAVE has been output.
+NOTE: Format SC06Q01F has been output.
+NOTE: Format SC12Q011F has been output.
+NOTE: Format SC12Q012F has been output.
+NOTE: Format SC12Q013F has been output.
+NOTE: Format SC12Q014F has been output.
+NOTE: Format SC12Q015F has been output.
+NOTE: Format SC12Q016F has been output.
+NOTE: Format SC12Q017F has been output.
+NOTE: Format SC11Q01F has been output.
+NOTE: Format SC08Q01F has been output.
+NOTE: Format SC13Q01F has been output.
+NOTE: Format SC13Q02F has been output.
+NOTE: Format SC13Q03F has been output.
+NOTE: Format SC13Q04F has been output.
+NOTE: Format SC14Q01F has been output.
+NOTE: Format SC14Q02F has been output.
+NOTE: Format SC14Q03F has been output.
+NOTE: Format SC14Q15F has been output.
+NOTE: Format SC14Q06F has been output.
+NOTE: Format SC14Q13F has been output.
+NOTE: Format SC14Q04F has been output.
+NOTE: Format SC14Q05F has been output.
+NOTE: Format SC14Q12F has been output.
+NOTE: Format SC14Q14F has been output.
+NOTE: Format SC14Q07F has been output.
+NOTE: Format SC14Q08F has been output.
+NOTE: Format SC14Q09F has been output.
+NOTE: Format SC15Q01F has been output.
+NOTE: Format SC15Q02F has been output.
+NOTE: Format SC15Q03F has been output.
+NOTE: Format SC15Q04F has been output.
+NOTE: Format SC15Q05F has been output.
+NOTE: Format SC15Q06F has been output.
+NOTE: Format SC15Q07F has been output.
+NOTE: Format SC15Q08F has been output.
+NOTE: Format SC15Q09F has been output.
+NOTE: Format SC16Q01F has been output.
+NOTE: Format SC16Q02F has been output.
+NOTE: Format SC16Q03F has been output.
+NOTE: Format SC16Q04F has been output.
+NOTE: Format SC18Q01F has been output.
+NOTE: Format SC18Q02F has been output.
+NOTE: Format SC18Q09F has been output.
+NOTE: Format SC18Q10F has been output.
+NOTE: Format SC18Q04F has been output.
+NOTE: Format SC18Q05F has been output.
+NOTE: Format SC18Q06F has been output.
+NOTE: Format SC18Q07F has been output.
+NOTE: Format SC18Q08F has been output.
+NOTE: Format SC18Q12F has been output.
+NOTE: Format SC18Q13F has been output.
+NOTE: Format SC19Q01F has been output.
+NOTE: Format SC19Q02F has been output.
+NOTE: Format SC19Q03F has been output.
+NOTE: Format SC19Q07F has been output.
+NOTE: Format SC19Q04F has been output.
+NOTE: Format SC19Q05F has been output.
+NOTE: Format SC19Q06F has been output.
+NOTE: Format SC20Q01F has been output.
+NOTE: Format SC20Q02F has been output.
+NOTE: Format SC20Q04F has been output.
+NOTE: Format SC20Q03F has been output.
+NOTE: Format SC29Q01F has been output.
+NOTE: Format SC29Q02F has been output.
+NOTE: Format SC29Q03F has been output.
+NOTE: Format SC30Q01F has been output.
+NOTE: Format SC30Q02F has been output.
+NOTE: Format SC30Q03F has been output.
+NOTE: Format SC31Q01F has been output.
+NOTE: Format SC31Q02F has been output.
+NOTE: Format SC32Q01F has been output.
+NOTE: Format SC32Q02F has been output.
+NOTE: Format SC21Q01F has been output.
+NOTE: Format SC21Q02F has been output.
+NOTE: Format SC21Q03F has been output.
+NOTE: Format SC21Q04F has been output.
+NOTE: Format SC21Q11F has been output.
+NOTE: Format SC21Q05F has been output.
+NOTE: Format SC21Q06F has been output.
+NOTE: Format SC21Q07F has been output.
+NOTE: Format SC21Q08F has been output.
+NOTE: Format SC21Q09F has been output.
+NOTE: Format SC22Q01F has been output.
+NOTE: Format SC22Q02F has been output.
+NOTE: Format SC22Q03F has been output.
+NOTE: Format SC22Q04F has been output.
+NOTE: Format SC22Q05F has been output.
+NOTE: Format SC22Q06F has been output.
+NOTE: Format SC23Q01A has been output.
+NOTE: Format SC23Q01B has been output.
+NOTE: Format SC23Q01C has been output.
+NOTE: Format SC23Q01D has been output.
+NOTE: Format SC23Q01E has been output.
+NOTE: Format SC23Q02A has been output.
+NOTE: Format SC23Q02B has been output.
+NOTE: Format SC23Q02C has been output.
+NOTE: Format SC23Q02D has been output.
+NOTE: Format SC23Q02E has been output.
+NOTE: Format SC23Q03A has been output.
+NOTE: Format SC23Q03B has been output.
+NOTE: Format SC23Q03C has been output.
+NOTE: Format SC23Q03D has been output.
+NOTE: Format SC23Q03E has been output.
+NOTE: Format SC23Q04A has been output.
+NOTE: Format SC23Q04B has been output.
+NOTE: Format SC23Q04C has been output.
+NOTE: Format SC23Q04D has been output.
+NOTE: Format SC23Q04E has been output.
+NOTE: Format SC23Q05A has been output.
+NOTE: Format SC23Q05B has been output.
+NOTE: Format SC23Q05C has been output.
+NOTE: Format SC23Q05D has been output.
+NOTE: Format SC23Q05E has been output.
+NOTE: Format TSC_4595F has been output.
+NOTE: Format TSC_5305F has been output.
+NOTE: Format DIG_SUPPORT has been output.
+NOTE: Format TSC_1010F has been output.
+NOTE: Format TSC_1120F has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+632        modify ict_head_teacher;
+633           format COUNTRYID COUNTRYID.;
+634           format       CNT CNT.;
+635           format        EU EU.;
+636           format    LEVEL1 LEVEL1F.;
+637           format    LEVEL2 LEVEL2F.;
+638           format   LEVEL3A LEVEL3A.;
+639           format   LEVEL3B LEVEL3B.;
+640           format      WAVE WAVE.;
+641           format   SC06Q01 SC06Q01F.;
+642           format  SC12Q011 SC12Q011F.;
+643           format  SC12Q012 SC12Q012F.;
+644           format  SC12Q013 SC12Q013F.;
+645           format  SC12Q014 SC12Q014F.;
+646           format  SC12Q015 SC12Q015F.;
+647           format  SC12Q016 SC12Q016F.;
+648           format  SC12Q017 SC12Q017F.;
+649           format   SC11Q01 SC11Q01F.;
+650           format   SC08Q01 SC08Q01F.;
+651           format   SC13Q01 SC13Q01F.;
+652           format   SC13Q02 SC13Q02F.;
+653           format   SC13Q03 SC13Q03F.;
+654           format   SC13Q04 SC13Q04F.;
+655           format   SC14Q01 SC14Q01F.;
+656           format   SC14Q02 SC14Q02F.;
+657           format   SC14Q03 SC14Q03F.;
+658           format   SC14Q15 SC14Q15F.;
+659           format   SC14Q06 SC14Q06F.;
+660           format   SC14Q13 SC14Q13F.;
+661           format   SC14Q04 SC14Q04F.;
+662           format   SC14Q05 SC14Q05F.;
+663           format   SC14Q12 SC14Q12F.;
+664           format   SC14Q14 SC14Q14F.;
+665           format   SC14Q07 SC14Q07F.;
+666           format   SC14Q08 SC14Q08F.;
+667           format   SC14Q09 SC14Q09F.;
+668           format   SC15Q01 SC15Q01F.;
+669           format   SC15Q02 SC15Q02F.;
+670           format   SC15Q03 SC15Q03F.;
+671           format   SC15Q04 SC15Q04F.;
+672           format   SC15Q05 SC15Q05F.;
+673           format   SC15Q06 SC15Q06F.;
+674           format   SC15Q07 SC15Q07F.;
+675           format   SC15Q08 SC15Q08F.;
+676           format   SC15Q09 SC15Q09F.;
+677           format   SC16Q01 SC16Q01F.;
+678           format   SC16Q02 SC16Q02F.;
+679           format   SC16Q03 SC16Q03F.;
+680           format   SC16Q04 SC16Q04F.;
+681           format   SC18Q01 SC18Q01F.;
+682           format   SC18Q02 SC18Q02F.;
+683           format   SC18Q09 SC18Q09F.;
+684           format   SC18Q10 SC18Q10F.;
+685           format   SC18Q04 SC18Q04F.;
+686           format   SC18Q05 SC18Q05F.;
+687           format   SC18Q06 SC18Q06F.;
+688           format   SC18Q07 SC18Q07F.;
+689           format   SC18Q08 SC18Q08F.;
+690           format   SC18Q12 SC18Q12F.;
+691           format   SC18Q13 SC18Q13F.;
+692           format   SC19Q01 SC19Q01F.;
+693           format   SC19Q02 SC19Q02F.;
+694           format   SC19Q03 SC19Q03F.;
+695           format   SC19Q07 SC19Q07F.;
+696           format   SC19Q04 SC19Q04F.;
+697           format   SC19Q05 SC19Q05F.;
+698           format   SC19Q06 SC19Q06F.;
+699           format   SC20Q01 SC20Q01F.;
+700           format   SC20Q02 SC20Q02F.;
+701           format   SC20Q04 SC20Q04F.;
+702           format   SC20Q03 SC20Q03F.;
+703           format   SC29Q01 SC29Q01F.;
+704           format   SC29Q02 SC29Q02F.;
+705           format   SC29Q03 SC29Q03F.;
+706           format   SC30Q01 SC30Q01F.;
+707           format   SC30Q02 SC30Q02F.;
+708           format   SC30Q03 SC30Q03F.;
+709           format   SC31Q01 SC31Q01F.;
+710           format   SC31Q02 SC31Q02F.;
+711           format   SC32Q01 SC32Q01F.;
+712           format   SC32Q02 SC32Q02F.;
+713           format   SC21Q01 SC21Q01F.;
+714           format   SC21Q02 SC21Q02F.;
+715           format   SC21Q03 SC21Q03F.;
+716           format   SC21Q04 SC21Q04F.;
+717           format   SC21Q11 SC21Q11F.;
+718           format   SC21Q05 SC21Q05F.;
+719           format   SC21Q06 SC21Q06F.;
+720           format   SC21Q07 SC21Q07F.;
+721           format   SC21Q08 SC21Q08F.;
+722           format   SC21Q09 SC21Q09F.;
+723           format   SC22Q01 SC22Q01F.;
+724           format   SC22Q02 SC22Q02F.;
+725           format   SC22Q03 SC22Q03F.;
+726           format   SC22Q04 SC22Q04F.;
+727           format   SC22Q05 SC22Q05F.;
+728           format   SC22Q06 SC22Q06F.;
+729           format  SC23Q01A SC23Q01A.;
+730           format  SC23Q01B SC23Q01B.;
+731           format  SC23Q01C SC23Q01C.;
+732           format  SC23Q01D SC23Q01D.;
+733           format  SC23Q01E SC23Q01E.;
+734           format  SC23Q02A SC23Q02A.;
+735           format  SC23Q02B SC23Q02B.;
+736           format  SC23Q02C SC23Q02C.;
+737           format  SC23Q02D SC23Q02D.;
+738           format  SC23Q02E SC23Q02E.;
+739           format  SC23Q03A SC23Q03A.;
+740           format  SC23Q03B SC23Q03B.;
+741           format  SC23Q03C SC23Q03C.;
+742           format  SC23Q03D SC23Q03D.;
+743           format  SC23Q03E SC23Q03E.;
+744           format  SC23Q04A SC23Q04A.;
+745           format  SC23Q04B SC23Q04B.;
+746           format  SC23Q04C SC23Q04C.;
+747           format  SC23Q04D SC23Q04D.;
+748           format  SC23Q04E SC23Q04E.;
+749           format  SC23Q05A SC23Q05A.;
+750           format  SC23Q05B SC23Q05B.;
+751           format  SC23Q05C SC23Q05C.;
+752           format  SC23Q05D SC23Q05D.;
+753           format  SC23Q05E SC23Q05E.;
+754           format  TSC_4595 TSC_4595F.;
+755           format  TSC_5305 TSC_5305F.;
+756           format dig_support DIG_SUPPORT.;
+757           format  TSC_1010 TSC_1010F.;
+758           format  TSC_1120 TSC_1120F.;
+759        quit;
+NOTE: 
+                       Directory
+
+       Libref             LIBRARY
+       Engine             PARQUET
+       Physical Name      ./.
+       Filename           ./.
+
+       #    Name                             Member Type  File Size  Last Modified
+       --------------------------------------------------------------------------------
+       1    FORMATS                          CATALOG
+       2    ICT_HEAD_TEACHER                 DATA              76KB  12/13/2026 07:48:40
+
+NOTE: MODIFY was successful for LIBRARY.ICT_HEAD_TEACHER.DATA.
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
